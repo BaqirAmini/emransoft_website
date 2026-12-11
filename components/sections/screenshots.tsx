@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { useTranslations, useLocale } from "next-intl"
+import { useTranslations } from "next-intl"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronLeft, ChevronRight, Monitor } from "lucide-react"
 import { Section, SectionHeader } from "@/components/ui/section"
@@ -20,8 +20,6 @@ const screenshots = [
 
 export function Screenshots() {
   const t = useTranslations("screenshots")
-  const locale = useLocale()
-  const isRtl = locale === "fa" || locale === "ps"
   const [current, setCurrent] = useState(0)
   const [direction, setDirection] = useState(0)
 
@@ -96,10 +94,11 @@ export function Screenshots() {
             </div>
 
             <div className="flex justify-center gap-3 mt-8">
-              <Button variant="outline" size="sm" onClick={prev} icon={isRtl ? ChevronRight : ChevronLeft}>
+              {/* Button mirrors these arrows itself in right-to-left languages. */}
+              <Button variant="outline" size="sm" onClick={prev} icon={ChevronLeft}>
                 {t("previous")}
               </Button>
-              <Button variant="outline" size="sm" onClick={next} icon={isRtl ? ChevronLeft : ChevronRight} iconPosition="right">
+              <Button variant="outline" size="sm" onClick={next} icon={ChevronRight} iconPosition="right">
                 {t("next")}
               </Button>
             </div>

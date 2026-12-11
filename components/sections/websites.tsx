@@ -113,7 +113,7 @@ export function Websites() {
               className="inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-medium rounded-xl bg-blue-700 text-white hover:bg-blue-600 shadow-lg shadow-blue-500/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               {t("ctaWhatsapp")}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 rtl:-scale-x-100" />
             </a>
           </div>
         </div>

@@ -43,7 +43,7 @@ export function ArticlePageClient({
             href="/news"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors mb-6"
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-4 rtl:-scale-x-100" />
             {t("backToNews")}
           </Link>
         </motion.div>
@@ -127,8 +127,8 @@ export function ArticlePageClient({
                   href={`/news/${prevArticle.slug}`}
                   className="group inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
                 >
-                  <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
-                  <div className="text-left">
+                  <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1 rtl:-scale-x-100 rtl:group-hover:translate-x-1" />
+                  <div className="text-start">
                     <span className="block text-xs text-slate-400 mb-0.5">
                       {t("previousArticle")}
                     </span>
@@ -138,19 +138,19 @@ export function ArticlePageClient({
               )}
             </div>
 
-            <div className="text-right">
+            <div className="text-end">
               {nextArticle && (
                 <Link
                   href={`/news/${nextArticle.slug}`}
                   className="group inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
                 >
-                  <div className="text-right">
+                  <div className="text-end">
                     <span className="block text-xs text-slate-400 mb-0.5">
                       {t("nextArticle")}
                     </span>
                     <span className="line-clamp-1 max-w-50">{nextArticle.title}</span>
                   </div>
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
                 </Link>
               )}
             </div>

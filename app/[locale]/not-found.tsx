@@ -22,7 +22,7 @@ export default function LocaleNotFound() {
         href="/"
         className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
       >
-        <ArrowLeft className="size-4" />
+        <ArrowLeft className="size-4 rtl:-scale-x-100" />
         {t("backHome")}
       </Link>
     </div>

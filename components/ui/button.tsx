@@ -2,7 +2,10 @@
 
 import { type ButtonHTMLAttributes, forwardRef } from "react"
 import { cn } from "@/lib/utils"
-import type { LucideIcon } from "lucide-react"
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react"
+
+/** Arrows that mean "forward" / "back": mirrored in Dari and Pashto (right to left). */
+const DIRECTIONAL_ICONS: LucideIcon[] = [ArrowLeft, ArrowRight, ChevronLeft, ChevronRight]
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "ghost"
@@ -35,11 +38,13 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const classes = cn(baseStyles, variants[variant], sizes[size], "hover:-translate-y-0.5", className)
 
+    const iconClass = cn("size-4", Icon && DIRECTIONAL_ICONS.includes(Icon) && "rtl:-scale-x-100")
+
     const content = (
       <>
-        {Icon && iconPosition === "left" && <Icon className="size-4" />}
+        {Icon && iconPosition === "left" && <Icon className={iconClass} />}
         {children}
-        {Icon && iconPosition === "right" && <Icon className="size-4" />}
+        {Icon && iconPosition === "right" && <Icon className={iconClass} />}
       </>
     )
 

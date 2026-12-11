@@ -58,7 +58,7 @@ export function FeaturedNews({ article }: Readonly<FeaturedNewsProps>) {
 
             <span className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 group-hover:text-blue-700 transition-colors">
               {t("readMore")}
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
             </span>
           </div>
         </div>

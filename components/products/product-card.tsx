@@ -1,12 +1,13 @@
 "use client"
 
+import { useEffect, useState, type MouseEvent } from "react"
 import { useTranslations } from "next-intl"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Check, ArrowRight } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 import type { Product } from "@/types"
 
 interface ProductCardProps {
@@ -33,6 +34,33 @@ export function ProductCard({ product, index }: ProductCardProps) {
   const productsT = useTranslations("products")
 
   const c = product.color
+  const pathname = usePathname()
+  const [highlight, setHighlight] = useState(false)
+
+  // Briefly ring this card in its colour so a click always shows a response,
+  // even when the card is already in view (e.g. the last card, Pazira).
+  const flash = () => {
+    setHighlight(true)
+    window.setTimeout(() => setHighlight(false), 1600)
+  }
+
+  // Arriving from another page at /products#<id> (product links, header menu):
+  // highlight once the page has scrolled to the card.
+  useEffect(() => {
+    if (window.location.hash !== `#${product.id}`) return
+    const timer = window.setTimeout(flash, 400)
+    return () => window.clearTimeout(timer)
+  }, [product.id])
+
+  // Already on the products page: scroll smoothly to this card and highlight it.
+  const onLearnMore = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/products") return // normal navigation to /products#id
+    e.preventDefault()
+    document.getElementById(product.id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+    window.history.replaceState(null, "", `#${product.id}`)
+    flash()
+  }
+
   const badgeVariant =
     index === 0 ? "blue" : index === 1 ? "emerald" : index === 2 ? "violet" : "rose"
 
@@ -45,7 +73,11 @@ export function ProductCard({ product, index }: ProductCardProps) {
       transition={{ duration: 0.5, delay: index * 0.15 }}
       className="h-full scroll-mt-28"
     >
-      <Card glow className="group relative h-full flex flex-col overflow-hidden p-8">
+      <Card
+        glow
+        className="group relative h-full flex flex-col overflow-hidden p-8"
+        style={highlight ? { boxShadow: `0 0 0 3px ${c}, 0 20px 40px -16px ${c}` } : undefined}
+      >
         {/* colored top accent */}
         <div
           className="absolute inset-x-0 top-0 h-1.5"
@@ -100,6 +132,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
 
         <Link
           href={`/products#${product.id}`}
+          onClick={onLearnMore}
           className="group/cta mt-8 flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
           style={{
             background: `linear-gradient(135deg, ${c}, color-mix(in srgb, ${c} 58%, white))`,
@@ -107,7 +140,7 @@ export function ProductCard({ product, index }: ProductCardProps) {
           }}
         >
           {productsT("learnMore", { name: product.name })}
-          <ArrowRight className="size-4 transition-transform duration-300 group-hover/cta:translate-x-1" />
+          <ArrowRight className="size-4 transition-transform duration-300 group-hover/cta:translate-x-1 rtl:-scale-x-100 rtl:group-hover/cta:-translate-x-1" />
         </Link>
       </Card>
     </motion.div>

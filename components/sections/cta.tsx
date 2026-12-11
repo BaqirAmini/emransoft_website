@@ -38,7 +38,7 @@ export function CTA() {
               className="inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-medium rounded-xl bg-white text-blue-700 hover:bg-blue-50 shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               {t("getStarted")}
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4 rtl:-scale-x-100" />
             </Link>
             <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10" href={SOCIAL.whatsapp}>
               <SocialIcon name="whatsapp" className="size-4" />

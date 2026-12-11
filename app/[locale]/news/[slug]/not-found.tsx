@@ -16,7 +16,7 @@ export default function ArticleNotFound() {
         href="/news"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
       >
-        <ChevronLeft className="size-4" />
+        <ChevronLeft className="size-4 rtl:-scale-x-100" />
         {t("backToNews")}
       </Link>
     </div>
