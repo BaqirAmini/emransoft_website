@@ -54,13 +54,13 @@ export function absoluteAsset(src: string): string {
 }
 
 const SITE_TITLES: Record<string, string> = {
-  fa: "عمران سافت | راه حلهای نرم‌افزاری حرفه ای برای افغانستان",
+  fa: "عمران سافت | راه حلهای نرم افزاری حرفه ای برای افغانستان",
   en: "Emransoft | Professional Software Solutions for Afghanistan",
   ps: "عمران سافت | د افغانستان لپاره مسلکي سافټویر حل لارې",
 }
 
 const SITE_DESCRIPTIONS: Record<string, string> = {
-  fa: "ساخت نرم‌افزارهای قابل اعتماد که به مراکز بهداشتی و کسب و کارها در سراسر افغانستان قدرت می‌بخشد.",
+  fa: "ساخت نرم افزارهای قابل اعتماد که به مراکز بهداشتی و کسب و کارها در سراسر افغانستان قدرت می بخشد.",
   en: "Building reliable software that empowers healthcare centers and businesses across Afghanistan.",
   ps: "د باور وړ سافټویر جوړول چې د روغتیا پاملرنې مرکزونو او سوداګرۍ ته په ټول افغانستان کې ځواک ورکوي.",
 }

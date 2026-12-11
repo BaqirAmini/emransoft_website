@@ -20,7 +20,7 @@ const titles: Record<string, string> = {
 }
 
 const descriptions: Record<string, string> = {
-  fa: "با آخرین اخبار و اعلامیه‌های عمران سافت به‌روز بمانید.",
+  fa: "با آخرین اخبار و اعلامیه های عمران سافت به روز بمانید.",
   en: "Stay updated with the latest news and announcements from Emransoft.",
   ps: "د عمران سافت څخه د وروستيو خبرونو او اعلانونو سره تازه اوسئ.",
 }

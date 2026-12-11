@@ -79,7 +79,7 @@ const ALIASES: Record<string, string> = {
   "توسعه": "Expansion",
   "شرکت": "Company",
   "آپدیت": "Update", // Dari
-  "به‌روزرسانی": "Update", // Dari (older wording)
+  "به روزرسانی": "Update", // Dari (older wording)
   "تازه معلومات": "Update", // Pashto
   "محصول": "Product",
 }

@@ -7,7 +7,7 @@ export const testimonials: Testimonial[] = [
     role: "Dentist",
     company: "Markazi Dental Clinic, Bamyan",
     content:
-      "کرون بهترین دیتابیس و کارآمد ترین دیتابیس است من استفاده میکنم ۱۰۰ فی‌صد رضایت دارم",
+      "کرون بهترین دیتابیس و کارآمد ترین دیتابیس است من استفاده میکنم ۱۰۰ فی صد رضایت دارم",
     avatar: "",
     rating: 5,
   },
